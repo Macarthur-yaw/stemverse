@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="2.2" fill="#F2DC97"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#FFF6D9"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+
+  <!-- Open box -->
+  <path d="M160 300h480v200a20 20 0 0 1-20 20H180a20 20 0 0 1-20-20Z" fill="#1747E6" stroke="#0E1A3A" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M160 300l-50-80h480l50 80Z" fill="#7C9BFF" stroke="#0E1A3A" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M640 300l60-90" stroke="#0E1A3A" stroke-width="8" stroke-linecap="round"/>
+  <rect x="330" y="400" width="140" height="44" rx="10" fill="#FFC928" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M352 422h96" stroke="#0E1A3A" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Board sticking out -->
+  <g transform="rotate(-12 300 230)">
+    <rect x="210" y="150" width="190" height="130" rx="12" fill="#1238B8" stroke="#0E1A3A" stroke-width="7"/>
+    <rect x="270" y="200" width="70" height="34" rx="4" fill="#0E1A3A"/>
+    <g fill="#fff">
+      <rect x="232" y="162" width="10" height="14" rx="2"/><rect x="250" y="162" width="10" height="14" rx="2"/>
+      <rect x="268" y="162" width="10" height="14" rx="2"/><rect x="286" y="162" width="10" height="14" rx="2"/>
+      <rect x="304" y="162" width="10" height="14" rx="2"/><rect x="322" y="162" width="10" height="14" rx="2"/>
+      <rect x="340" y="162" width="10" height="14" rx="2"/><rect x="358" y="162" width="10" height="14" rx="2"/>
+    </g>
+    <circle cx="380" cy="262" r="6" fill="#FFC928"/>
+  </g>
+
+  <!-- Wheel -->
+  <circle cx="540" cy="200" r="62" fill="#0E1A3A"/>
+  <circle cx="540" cy="200" r="36" fill="#FFC928"/>
+  <path d="M540 164v72M504 200h72M515 175l50 50M565 175l-50 50" stroke="#0E1A3A" stroke-width="7"/>
+  <circle cx="540" cy="200" r="10" fill="#0E1A3A"/>
+
+  <!-- Wires -->
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <path d="M420 290c20-70 70-80 100-60" stroke="#FFC928"/>
+    <path d="M440 300c30-50 80-40 120-10" stroke="#fff"/>
+  </g>
+
+  <!-- LED + resistor -->
+  <path d="M680 470v-40a22 22 0 0 1 44 0v40Z" fill="#FFC928" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M692 470v40M712 470v40" stroke="#0E1A3A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M60 470h30M150 470h30" stroke="#0E1A3A" stroke-width="6" stroke-linecap="round"/>
+  <rect x="90" y="456" width="60" height="28" rx="12" fill="#F2DC97" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M108 456v28M124 456v28" stroke="#1747E6" stroke-width="5"/>
+
+  <circle cx="110" cy="130" r="18" fill="#1747E6"/>
+  <path d="M700 110l10 22 24 4-18 16 4 24-20-12-20 12 4-24-18-16 24-4Z" fill="#1747E6"/>
+</svg>

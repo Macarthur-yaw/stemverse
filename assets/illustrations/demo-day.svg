@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#E9EFFE"/>
+  <circle cx="660" cy="120" r="200" fill="#DCE5FD"/>
+
+  <!-- Bunting -->
+  <path d="M0 70c140 60 260 60 400 20s260-40 400 20" fill="none" stroke="#0E1A3A" stroke-width="5"/>
+  <g stroke="#0E1A3A" stroke-width="4" stroke-linejoin="round">
+    <path d="M40 86l40 18-8 44Z" fill="#FFC928"/>
+    <path d="M120 112l42 10-16 42Z" fill="#1747E6"/>
+    <path d="M210 124l42 2-22 40Z" fill="#FFC928"/>
+    <path d="M300 116l42-8-14 44Z" fill="#1747E6"/>
+    <path d="M400 92l42-12-8 44Z" fill="#FFC928"/>
+    <path d="M500 74l42-4-14 42Z" fill="#1747E6"/>
+    <path d="M600 74l42 6-20 40Z" fill="#FFC928"/>
+    <path d="M700 90l40 14-26 36Z" fill="#1747E6"/>
+  </g>
+
+  <!-- Poster -->
+  <rect x="90" y="200" width="200" height="230" rx="10" fill="#fff" stroke="#0E1A3A" stroke-width="7"/>
+  <rect x="115" y="225" width="150" height="24" rx="6" fill="#1747E6"/>
+  <circle cx="190" cy="315" r="44" fill="#FFF6D9" stroke="#0E1A3A" stroke-width="5"/>
+  <path d="M170 315l14 14 26-30" fill="none" stroke="#1747E6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="115" y="380" width="150" height="12" rx="6" fill="#C9D3EA"/>
+  <rect x="115" y="400" width="100" height="12" rx="6" fill="#C9D3EA"/>
+  <path d="M190 430v60" stroke="#0E1A3A" stroke-width="8"/>
+
+  <!-- Table with cloth -->
+  <path d="M300 420h440v34H300Z" fill="#1747E6" stroke="#0E1A3A" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M310 454h420l-14 110H324Z" fill="#1747E6" stroke="#0E1A3A" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M360 454v108M440 454v108M520 454v108M600 454v108M680 454v108" stroke="#1238B8" stroke-width="6"/>
+
+  <!-- Generic working project: a box with lights and a turning wheel -->
+  <rect x="420" y="300" width="200" height="120" rx="14" fill="#FFC928" stroke="#0E1A3A" stroke-width="7"/>
+  <rect x="446" y="324" width="90" height="56" rx="8" fill="#0E1A3A"/>
+  <circle cx="470" cy="352" r="10" fill="#FFC928"/>
+  <circle cx="510" cy="352" r="10" fill="#7C9BFF"/>
+  <circle cx="580" cy="352" r="26" fill="#fff" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M580 330v44M558 352h44" stroke="#0E1A3A" stroke-width="5"/>
+  <path d="M520 300v-50" stroke="#0E1A3A" stroke-width="6"/>
+  <circle cx="520" cy="238" r="14" fill="#1747E6" stroke="#0E1A3A" stroke-width="5"/>
+  <g fill="none" stroke="#1747E6" stroke-width="6" stroke-linecap="round">
+    <path d="M548 220a40 40 0 0 1 0 36"/><path d="M492 220a40 40 0 0 0 0 36"/>
+  </g>
+
+  <!-- Stars -->
+  <path d="M680 230l10 22 24 4-18 16 4 24-20-12-20 12 4-24-18-16 24-4Z" fill="#FFC928" stroke="#0E1A3A" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="340" cy="250" r="12" fill="#FFC928"/>
+  <circle cx="740" cy="360" r="10" fill="#1747E6"/>
+</svg>

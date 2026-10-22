@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <clipPath id="front"><rect x="0" y="298" width="600" height="200" transform="rotate(-15.3 262 298)"/></clipPath>
+    <clipPath id="motifFront"><rect x="0" y="300" width="600" height="300"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#0E1A3A"/>
+
+  <!-- Orbit motif -->
+  <g transform="translate(760 150) scale(0.95)" opacity="0.95">
+    <g transform="rotate(-18 300 300)"><ellipse cx="300" cy="300" rx="260" ry="70" fill="none" stroke="#FFC928" stroke-width="14"/></g>
+    <circle cx="300" cy="300" r="170" fill="#1747E6"/>
+    <g transform="rotate(-18 300 300)"><g clip-path="url(#motifFront)"><ellipse cx="300" cy="300" rx="260" ry="70" fill="none" stroke="#FFC928" stroke-width="14"/></g></g>
+  </g>
+
+  <!-- Logo -->
+  <g transform="translate(70 70) scale(0.30)">
+    <g transform="translate(-36 -80)">
+      <ellipse cx="262" cy="298" rx="221" ry="50" transform="rotate(-15.3 262 298)" fill="none" stroke="#FFC928" stroke-width="19"/>
+      <circle cx="262" cy="244" r="153" fill="#1747E6"/>
+      <path d="M290 172H236L210 198V214L238 242H290L316 268V284L290 310H234" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+      <circle cx="309" cy="172" r="19" fill="none" stroke="#fff" stroke-width="14"/>
+      <circle cx="215" cy="310" r="19" fill="none" stroke="#fff" stroke-width="14"/>
+      <g clip-path="url(#front)"><ellipse cx="262" cy="298" rx="221" ry="50" transform="rotate(-15.3 262 298)" fill="none" stroke="#FFC928" stroke-width="19"/></g>
+      <circle cx="425" cy="288" r="21" fill="#FFC928"/>
+    </g>
+  </g>
+  <text x="222" y="132" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="900" letter-spacing="-2"><tspan fill="#FFFFFF">Stem</tspan><tspan fill="#7C9BFF">Verse</tspan></text>
+  <text x="224" y="160" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="5" fill="#A9B3CC">ROBOTICS · CODING · AI</text>
+
+  <!-- Tagline -->
+  <text font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">
+    <tspan x="70" y="320">Pupils don't just learn</tspan>
+    <tspan x="70" y="396">about technology.</tspan>
+    <tspan x="70" y="472" fill="#FFC928">They build it.</tspan>
+  </text>
+  <rect x="70" y="510" width="72" height="9" rx="4.5" fill="#FFC928"/>
+  <text x="70" y="568" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" fill="#C9D3EA">Hands-on STEM, robotics and coding for schools across Ghana</text>
+</svg>

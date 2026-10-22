@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="2.2" fill="#F2DC97"/>
+    </pattern>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#FFC928" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#FFC928" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="#FFF6D9"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+
+  <!-- Wires -->
+  <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 420V500H560V420" stroke="#1747E6"/>
+    <path d="M250 300V170H330" stroke="#0E1A3A"/>
+    <path d="M440 170H560V250" stroke="#0E1A3A"/>
+    <path d="M560 330V420" stroke="#1747E6"/>
+  </g>
+
+  <!-- Battery -->
+  <rect x="190" y="290" width="120" height="140" rx="16" fill="#0E1A3A"/>
+  <rect x="190" y="290" width="120" height="44" rx="16" fill="#FFC928"/>
+  <rect x="190" y="318" width="120" height="16" fill="#FFC928"/>
+  <rect x="230" y="272" width="40" height="22" rx="5" fill="#0E1A3A"/>
+  <path d="M238 380h24M250 368v24" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Switch -->
+  <circle cx="330" cy="170" r="13" fill="#fff" stroke="#0E1A3A" stroke-width="6"/>
+  <circle cx="440" cy="170" r="13" fill="#fff" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M338 162L428 150" stroke="#1747E6" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Bulb -->
+  <circle cx="560" cy="250" r="140" fill="url(#glow)"/>
+  <g stroke="#FFC928" stroke-width="10" stroke-linecap="round">
+    <path d="M560 120v-30M650 160l22-22M470 160l-22-22M690 250h30M430 250h-30"/>
+  </g>
+  <path d="M560 160a72 72 0 0 0-42 130c8 7 12 16 12 26v14h60v-14c0-10 4-19 12-26a72 72 0 0 0-42-130Z" fill="#FFC928" stroke="#0E1A3A" stroke-width="8"/>
+  <path d="M542 270l18-30 18 30" fill="none" stroke="#0E1A3A" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="530" y="330" width="60" height="16" rx="5" fill="#C9D3EA" stroke="#0E1A3A" stroke-width="6"/>
+  <rect x="534" y="346" width="52" height="16" rx="5" fill="#C9D3EA" stroke="#0E1A3A" stroke-width="6"/>
+  <path d="M548 362h24v8a12 12 0 0 1-24 0Z" fill="#0E1A3A"/>
+
+  <!-- Spark -->
+  <path d="M120 140l14 30 32 6-24 20 6 32-28-16-28 16 6-32-24-20 32-6Z" fill="#1747E6"/>
+  <circle cx="690" cy="470" r="20" fill="#1747E6"/>
+  <circle cx="110" cy="480" r="12" fill="#0E1A3A"/>
+</svg>
