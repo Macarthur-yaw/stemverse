@@ -20,7 +20,7 @@
 export const site = {
   name: "StemVerse",
   /** The live domain. Used for canonical links, the sitemap, robots.txt and social previews. */
-  url: "https://stemversegh.com",
+  url: "https://www.stemversegh.com",
   title: "StemVerse | Practical coding, robotics and AI for young people in Ghana",
   description:
     "StemVerse teaches coding, robotics, AI, data science, maths and cybersecurity to learners aged 6 to 17 across Ghana, through live weekend classes online, programmes in schools and a summer school.",
