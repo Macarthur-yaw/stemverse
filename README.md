@@ -63,19 +63,24 @@ The mark is a pair of red coding brackets "< >" on a white square, next to a red
 
 ## Forms
 
-There are two Netlify Forms, registered in `public/__forms.html`:
+Both forms are sent with [Web3Forms](https://web3forms.com), which emails every submission to the inbox linked to the access key:
 
-- **`enquiry`** (Contact page). Linking to `/contact?interest=weekend` (or `school`, `summer`, `kits`, `other`) pre-selects "I'm interested in".
-- **`kit-enquiry`** (Kits page). Each kit's "Enquire" button links to `/kits?kit=<id>#enquire`, which ticks that kit.
+- **Contact page enquiry.** Linking to `/contact?interest=weekend` (or `school`, `summer`, `kits`, `other`) pre-selects "I'm interested in".
+- **Kits page enquiry.** Each kit's "Enquire" button links to `/kits?kit=<id>#enquire`, which ticks that kit.
 
-If you rename a field, update `public/__forms.html` too. Submitting locally shows the error message with WhatsApp and email links. That is expected, because Netlify only receives submissions on the deployed site.
+Set the access key as `NEXT_PUBLIC_WEB3FORMS_KEY`:
 
-## Deploy (Netlify)
+- **On Vercel:** Project → Settings → Environment Variables, then redeploy.
+- **Locally:** create a `.env.local` file containing `NEXT_PUBLIC_WEB3FORMS_KEY=your-key` (it is git-ignored).
 
-1. Push this repository to GitHub.
-2. In Netlify: **Add new site → Import from Git**, then pick the repo. `netlify.toml` already sets the build command (`pnpm build`) and the publish folder (`out`).
-3. In **Forms → Form notifications**, add an email notification to `stemversegh@gmail.com`.
-4. When a domain is bought, update `site.url` in `content/site.ts`.
+Without a key, forms show the error message with WhatsApp and email links.
+
+## Deploy (Vercel)
+
+1. In Vercel: **Add New → Project**, import `Macarthur-yaw/stemverse` from GitHub. Vercel detects Next.js and pnpm automatically; keep the default settings.
+2. Add the `NEXT_PUBLIC_WEB3FORMS_KEY` environment variable (see Forms), then deploy.
+3. In **Settings → Domains**, add `stemversegh.com` (and `www.stemversegh.com`) and follow the DNS instructions at your registrar.
+4. `vercel.json` holds the redirects for old page addresses and long-lived caching for build assets.
 
 ## Project structure
 
@@ -85,7 +90,7 @@ components/
   blocks/             reusable page sections: PageHero, Section, SubjectCards, AgeCards, NumberedRows,
                       ProcessSteps, FeatureGrid, FaqList, Checklist, CtaRow, CtaBanner, ChildSafety, Impact, Testimonials
   home/               home hero
-  forms/              enquiry + kit forms, shared fields, Netlify submit hook
+  forms/              enquiry + kit forms, shared fields, Web3Forms submit hook
   layout/             header (with Programmes dropdown), footer, floating WhatsApp
   brand/ ui/
 content/              all copy, one file per page

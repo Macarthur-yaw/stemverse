@@ -7,18 +7,17 @@ import {
   FieldError,
   FormError,
   FormSuccess,
-  NetlifyHidden,
   SelectField,
+  SpamTrap,
   SubmitButton,
   TextAreaField,
   TextField,
   formCardClass,
 } from "./Fields";
 import { SearchParamSync } from "./SearchParamSync";
-import { check, useNetlifyForm } from "./useNetlifyForm";
+import { check, useEnquiryForm } from "./useEnquiryForm";
 
-// Netlify Forms: keep the name and fields in sync with public/__forms.html.
-const FORM_NAME = "kit-enquiry";
+const SUBJECT = "New kit enquiry from the StemVerse website";
 
 const validate = (data: FormData) => {
   const errors = check(data, {
@@ -34,7 +33,7 @@ const validate = (data: FormData) => {
 
 /** Kit enquiry form. `?kit=<id>` (from a kit's "Enquire" button) ticks that kit. */
 export function KitEnquiryForm() {
-  const { status, setStatus, errors, onSubmit } = useNetlifyForm(validate);
+  const { status, setStatus, errors, onSubmit } = useEnquiryForm(validate, SUBJECT);
   const [selected, setSelected] = useState<string[]>([]);
   const syncKit = useCallback((id: string) => {
     if (!kitList.some((k) => k.id === id)) return;
@@ -57,11 +56,11 @@ export function KitEnquiryForm() {
   }
 
   return (
-    <form name={FORM_NAME} method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} noValidate className={formCardClass}>
+    <form name="kit-enquiry" onSubmit={onSubmit} noValidate className={formCardClass}>
       <Suspense fallback={null}>
         <SearchParamSync param="kit" onValue={syncKit} />
       </Suspense>
-      <NetlifyHidden formName={FORM_NAME} />
+      <SpamTrap />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField name="name" label="Your name" autoComplete="name" errors={errors} />

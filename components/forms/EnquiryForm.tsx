@@ -6,18 +6,17 @@ import { interests } from "@/content/site";
 import {
   FormError,
   FormSuccess,
-  NetlifyHidden,
   SelectField,
+  SpamTrap,
   SubmitButton,
   TextAreaField,
   TextField,
   formCardClass,
 } from "./Fields";
 import { SearchParamSync } from "./SearchParamSync";
-import { check, useNetlifyForm } from "./useNetlifyForm";
+import { check, useEnquiryForm } from "./useEnquiryForm";
 
-// Netlify Forms: keep the name and fields in sync with public/__forms.html.
-const FORM_NAME = "enquiry";
+const SUBJECT = "New enquiry from the StemVerse website";
 
 const validate = (data: FormData) =>
   check(data, {
@@ -30,7 +29,7 @@ const validate = (data: FormData) =>
 
 /** Main contact form. `?interest=weekend|school|summer|kits|other` pre-selects the interest. */
 export function EnquiryForm() {
-  const { status, setStatus, errors, onSubmit } = useNetlifyForm(validate);
+  const { status, setStatus, errors, onSubmit } = useEnquiryForm(validate, SUBJECT);
   const [interest, setInterest] = useState("");
   const syncInterest = useCallback((v: string) => {
     // The URL uses short ids; the submitted value is the readable label.
@@ -44,11 +43,11 @@ export function EnquiryForm() {
   }
 
   return (
-    <form name={FORM_NAME} method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} noValidate className={formCardClass}>
+    <form name="enquiry" onSubmit={onSubmit} noValidate className={formCardClass}>
       <Suspense fallback={null}>
         <SearchParamSync param="interest" onValue={syncInterest} />
       </Suspense>
-      <NetlifyHidden formName={FORM_NAME} />
+      <SpamTrap />
       <h2 className="text-2xl">{form.title}</h2>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">

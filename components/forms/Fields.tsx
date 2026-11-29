@@ -5,7 +5,7 @@ import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle, Mail, Send } from 
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { contact } from "@/content/site";
 import { mailtoUrl, whatsappUrl } from "@/lib/links";
-import type { Errors, FormStatus } from "./useNetlifyForm";
+import type { Errors, FormStatus } from "./useEnquiryForm";
 
 export function inputClass(invalid: boolean) {
   return `mt-1.5 block min-h-12 w-full rounded-none border bg-white px-4 text-base text-navy transition-[border-color,box-shadow] duration-200 placeholder:text-muted/60 focus:outline-none focus:ring-4 ${
@@ -115,17 +115,10 @@ export function TextAreaField({ name, label, errors, optional, className = "", p
   );
 }
 
-/** Hidden Netlify fields: form name and honeypot. */
-export function NetlifyHidden({ formName }: { formName: string }) {
+/** Hidden spam trap. Real visitors never see or tick it. */
+export function SpamTrap() {
   return (
-    <>
-      <input type="hidden" name="form-name" value={formName} />
-      <p className="hidden">
-        <label>
-          Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
-        </label>
-      </p>
-    </>
+    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
   );
 }
 
@@ -160,7 +153,7 @@ export function FormError({ title, text, whatsappMessage }: { title: string; tex
       <p className="mt-1 text-red-700/90">{text}</p>
       {process.env.NODE_ENV !== "production" && (
         <p className="mt-2 text-xs text-red-700/80">
-          Local preview: forms can only send once the site is deployed on Netlify. This message does not appear on the live site.
+          Local preview: add NEXT_PUBLIC_WEB3FORMS_KEY to a .env.local file to test sending. This note does not appear on the live site.
         </p>
       )}
       <div className="mt-3 flex flex-wrap gap-2">

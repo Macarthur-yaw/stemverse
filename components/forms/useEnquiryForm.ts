@@ -6,10 +6,17 @@ export type FormStatus = "idle" | "submitting" | "success" | "error";
 export type Errors = Record<string, string>;
 
 /**
- * Validates and submits a form to Netlify Forms. The form must be registered in
- * public/__forms.html with the same name and fields. Returns status + errors.
+ * Web3Forms access key. Set NEXT_PUBLIC_WEB3FORMS_KEY in Vercel (Project → Settings →
+ * Environment Variables) and in a local `.env.local` file. The key is meant to be public:
+ * it only lets visitors send messages to your inbox.
  */
-export function useNetlifyForm(validate: (data: FormData) => Errors) {
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+/**
+ * Validates a form and sends it with Web3Forms, which emails each submission to the
+ * inbox linked to the access key. `subject` becomes the email subject line.
+ */
+export function useEnquiryForm(validate: (data: FormData) => Errors, subject: string) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
@@ -26,16 +33,34 @@ export function useNetlifyForm(validate: (data: FormData) => Errors) {
       return;
     }
 
+    // Spam trap: real people never tick the hidden "botcheck" box.
+    if (data.get("botcheck")) {
+      setStatus("success");
+      return;
+    }
+
     setStatus("submitting");
     try {
-      const body = new URLSearchParams();
-      data.forEach((value, key) => body.append(key, String(value)));
-      const res = await fetch("/__forms.html", {
+      if (!ACCESS_KEY) throw new Error("Missing NEXT_PUBLIC_WEB3FORMS_KEY");
+      // Multi-select fields (e.g. kits) are joined into one line for the email.
+      const fields: Record<string, string> = {};
+      for (const key of new Set(data.keys())) {
+        if (key === "botcheck") continue;
+        fields[key] = data.getAll(key).map(String).join(", ");
+      }
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject,
+          from_name: "StemVerse website",
+          ...(fields.email ? { replyto: fields.email } : {}),
+          ...fields,
+        }),
       });
-      if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || !json.success) throw new Error(`Form submission failed: ${res.status}`);
       form.reset();
       setStatus("success");
     } catch {
