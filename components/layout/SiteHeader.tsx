@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { WhatsAppIcon } from "@/components/brand/SocialIcons";
 import { buttonClasses } from "@/components/ui/Button";
-import { nav, pilotCta, type NavItem, type NavLink } from "@/content/site";
+import { headerCta, nav, type NavItem, type NavLink } from "@/content/site";
 import { whatsappUrl } from "@/lib/links";
 
 const isGroup = (item: NavItem): item is { label: string; children: NavLink[] } => "children" in item;
@@ -45,35 +45,37 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // On the home page the header sits over the dark hero until the page scrolls.
+  const overHero = pathname === "/" && !scrolled && !open;
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open
-          ? "bg-white/90 shadow-[0_1px_0_#D9DFEC,0_8px_24px_-16px_rgb(14_26_58/0.25)] backdrop-blur-md"
-          : "bg-white"
+      data-over-hero={overHero || undefined}
+      className={`group/header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        overHero ? "border-b border-transparent bg-transparent" : open ? "border-b border-line bg-paper" : "border-b border-line bg-white/90 backdrop-blur-md"
       }`}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-none focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-18 w-full max-w-6xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group shrink-0 rounded-lg" aria-label="StemVerse home">
-          <Logo />
+      <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center gap-4 px-5 sm:px-8">
+        <Link href="/" className="group shrink-0 rounded-none" aria-label="StemVerse home">
+          <Logo tone={overHero ? "dark" : "light"} />
         </Link>
 
-        <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
-          <ul className="flex items-center gap-0.5">
+        <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
+          <ul className="flex items-center gap-1">
             {nav.map((item) =>
               isGroup(item) ? (
                 <li key={item.label}>
-                  <Dropdown label={item.label} items={item.children} isActive={isActive} />
+                  <Dropdown label={item.label} items={item.children} isActive={isActive} light={overHero} />
                 </li>
               ) : (
                 <li key={item.href}>
-                  <DesktopLink href={item.href} active={isActive(item.href)}>
+                  <DesktopLink href={item.href} active={isActive(item.href)} light={overHero}>
                     {item.label}
                   </DesktopLink>
                 </li>
@@ -82,24 +84,17 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto hidden items-center gap-2 xl:flex">
-          <a
-            href={whatsappUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            className="inline-flex size-11 items-center justify-center rounded-xl text-[#25D366] transition-colors hover:bg-[#25D366]/10"
-          >
-            <WhatsAppIcon className="size-6" />
-          </a>
-          <Link href={pilotCta.href} className={buttonClasses("primary", "md")}>
-            {pilotCta.label}
+        <div className="ml-auto hidden items-center gap-2 lg:flex">
+          <Link href={headerCta.href} className={buttonClasses("primary", "md")}>
+            {headerCta.label}
           </Link>
         </div>
 
         <button
           type="button"
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-xl text-navy transition-colors hover:bg-brand-tint xl:hidden"
+          className={`ml-auto inline-flex size-11 items-center justify-center rounded-none transition-colors lg:hidden ${
+            overHero ? "text-white hover:bg-white/10" : "text-navy hover:bg-soft"
+          }`}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -112,7 +107,7 @@ export function SiteHeader() {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`grid overflow-hidden border-line transition-[grid-template-rows,border-color] duration-400 ease-out-soft xl:hidden ${
+        className={`grid overflow-hidden border-line transition-[grid-template-rows,border-color] duration-400 ease-out-soft lg:hidden ${
           open ? "grid-rows-[1fr] border-t" : "grid-rows-[0fr] border-transparent"
         }`}
         inert={!open}
@@ -128,7 +123,7 @@ export function SiteHeader() {
                 >
                   {isGroup(item) ? (
                     <div className="py-2">
-                      <p className="flex min-h-10 items-center text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                      <p className="flex min-h-10 items-center text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand">
                         {item.label}
                       </p>
                       <ul className="grid gap-1 pb-1">
@@ -150,10 +145,10 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <Link href={pilotCta.href} className={buttonClasses("primary", "lg")}>
-                {pilotCta.label}
+              <Link href={headerCta.href} className={buttonClasses("primary", "lg")}>
+                {headerCta.label}
               </Link>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "lg")}>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "lg", "", { arrow: false })}>
                 <WhatsAppIcon className="size-5 text-[#25D366]" />
                 Chat on WhatsApp
               </a>
@@ -165,19 +160,29 @@ export function SiteHeader() {
   );
 }
 
-function DesktopLink({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
+function DesktopLink({
+  href,
+  active,
+  light,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  light: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors hover:text-brand ${
-        active ? "text-brand" : "text-muted"
+      className={`relative inline-flex min-h-10 items-center rounded-none px-3 text-sm transition-colors ${
+        light ? (active ? "text-white" : "text-white/75 hover:text-white") : active ? "text-navy" : "text-body hover:text-navy"
       }`}
     >
       {children}
       <span
         aria-hidden
-        className={`absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-sun transition-transform duration-300 ease-out-soft ${
+        className={`absolute inset-x-3 bottom-1 h-px origin-left bg-brand transition-transform duration-300 ease-out-soft ${
           active ? "scale-x-100" : "scale-x-0"
         }`}
       />
@@ -200,11 +205,11 @@ function MobileLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`flex min-h-12 flex-col justify-center rounded-lg ${sub ? "px-3 py-2 hover:bg-soft" : ""} ${
+      className={`flex min-h-12 flex-col justify-center rounded-none ${sub ? "px-3 py-2 hover:bg-soft" : ""} ${
         active ? "text-brand" : "text-navy"
       }`}
     >
-      <span className="text-base font-semibold">{children}</span>
+      <span className="font-display text-lg font-semibold">{children}</span>
       {sub && <span className="text-xs text-muted">{sub}</span>}
     </Link>
   );
@@ -215,10 +220,12 @@ function Dropdown({
   label,
   items,
   isActive,
+  light,
 }: {
   label: string;
   items: NavLink[];
   isActive: (href: string) => boolean;
+  light: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -255,8 +262,10 @@ function Dropdown({
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
-        className={`inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors hover:text-brand ${
-          groupActive || open ? "text-brand" : "text-muted"
+        className={`inline-flex min-h-10 items-center gap-1 rounded-none px-3 text-sm transition-colors ${
+          light
+            ? groupActive || open ? "text-white" : "text-white/75 hover:text-white"
+            : groupActive || open ? "text-navy" : "text-body hover:text-navy"
         }`}
       >
         {label}
@@ -267,16 +276,16 @@ function Dropdown({
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <ul className="rounded-[var(--radius-card)] border border-line bg-white p-2 shadow-[0_20px_40px_-20px_rgb(14_26_58/0.35)]">
+        <ul className="rounded-none border border-line bg-white p-2 shadow-[0_24px_48px_-24px_rgb(16_24_40/0.3)]">
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className="block rounded-lg px-3 py-2.5 transition-colors hover:bg-brand-tint"
+                className="block rounded-none px-3 py-2.5 transition-colors hover:bg-paper"
               >
-                <span className={`block text-sm font-semibold ${isActive(item.href) ? "text-brand" : "text-navy"}`}>
+                <span className={`block text-sm font-medium ${isActive(item.href) ? "text-brand" : "text-navy"}`}>
                   {item.label}
                 </span>
                 {item.description && <span className="mt-0.5 block text-xs text-muted">{item.description}</span>}

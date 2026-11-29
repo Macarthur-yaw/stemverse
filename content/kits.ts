@@ -61,8 +61,7 @@ export const kits = {
       "Classroom-tested robotics and electronics kits for schools, parents and learners across Ghana. Enquire for a quote.",
   },
   hero: {
-    eyebrow: "Kits & hardware",
-    title: "Robotics and electronics kits for schools and learners",
+    title: "The kits we teach with, for school and home",
     intro: "We supply the same reliable, classroom-tested kits we teach with, so schools and families can keep building.",
   },
   audience: {

@@ -17,7 +17,7 @@ type PhotoSlotProps = {
  */
 export function PhotoSlot({ src, alt, aspect = "4 / 3", className = "", priority = false }: PhotoSlotProps) {
   return (
-    <div className={`overflow-hidden bg-brand-tint ${className}`} style={{ aspectRatio: aspect }}>
+    <div className={`overflow-hidden bg-soft ${className}`} style={{ aspectRatio: aspect }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}

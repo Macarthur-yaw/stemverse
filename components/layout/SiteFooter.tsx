@@ -1,87 +1,82 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { TikTokIcon, WhatsAppIcon } from "@/components/brand/SocialIcons";
+import { buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { contact, footer } from "@/content/site";
+import { contact, ctaBanner, footer } from "@/content/site";
 import { mailtoUrl, whatsappUrl } from "@/lib/links";
 
-export function SiteFooter() {
-  const linkClass = "inline-flex min-h-11 items-center gap-2.5 text-sm text-white/75 transition-colors hover:text-sun";
-  const headingClass = "text-sm font-bold uppercase tracking-[0.14em] text-sun";
+const socials = [
+  { label: "WhatsApp", href: whatsappUrl(), icon: <WhatsAppIcon className="size-4" />, external: true },
+  { label: "TikTok", href: contact.tiktokUrl, icon: <TikTokIcon className="size-4" />, external: true },
+  { label: "Phone", href: contact.phoneHref, icon: <Phone className="size-4" aria-hidden /> },
+  { label: "Email", href: mailtoUrl, icon: <Mail className="size-4" aria-hidden /> },
+];
 
+export function SiteFooter() {
   return (
-    <footer className="bg-navy text-white">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+    <footer className="bg-night text-white">
+      <Container className="grid gap-14 py-20 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <Link href="/" className="group inline-flex rounded-lg" aria-label="StemVerse home">
-            <Logo tone="dark" />
-          </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">{footer.description}</p>
-          <p className="mt-4 flex items-center gap-2 text-sm text-white/70">
-            <MapPin className="size-4 shrink-0 text-sun" aria-hidden />
-            {footer.serving}
+          <p className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-5xl">
+            {footer.headlineStart}
+            <br />
+            <span className="text-sun">{footer.headlineHighlight}</span>
           </p>
+          <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-white/60">{footer.description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/what-we-teach" className={buttonClasses("light", "md")}>
+              See what we teach
+            </Link>
+            <Link href={ctaBanner.secondary.href} className={buttonClasses("outline-light", "md")}>
+              Contact us
+            </Link>
+          </div>
         </div>
 
-        <nav aria-label="Services">
-          <h2 className={headingClass}>Services</h2>
-          <ul className="mt-3">
-            {footer.services.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company">
-          <h2 className={headingClass}>Company</h2>
-          <ul className="mt-3">
-            {footer.company.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className={headingClass}>Contact</h2>
-          <ul className="mt-3">
-            <li>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                <WhatsAppIcon className="size-4" /> WhatsApp {contact.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a href={contact.phoneHref} className={linkClass}>
-                <Phone className="size-4" aria-hidden /> {contact.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a href={mailtoUrl} className={linkClass}>
-                <Mail className="size-4" aria-hidden /> {contact.email}
-              </a>
-            </li>
-            <li>
-              <a href={contact.tiktokUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                <TikTokIcon className="size-4" /> {contact.tiktokHandle}
-              </a>
-            </li>
-          </ul>
+        <div className="grid grid-cols-2 gap-8">
+          {footer.columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-sun">{col.title}</h2>
+              <ul className="mt-4">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-flex min-h-9 items-center text-sm text-white/70 transition-colors hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </Container>
-      <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-1 py-6 text-xs text-white/60 sm:flex-row sm:justify-between">
+
+      <Container>
+        <div className="flex flex-col gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="group rounded-none" aria-label="StemVerse home">
+            <Logo tone="dark" />
+          </Link>
+          <ul className="flex gap-2" aria-label="Contact and social">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  aria-label={s.label}
+                  {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="flex size-9 items-center justify-center rounded-none border border-white/10 text-white/70 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  {s.icon}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-1 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:justify-between">
           <span>{footer.copyright}</span>
-          <span>{footer.serving}</span>
-        </Container>
-      </div>
+        </div>
+      </Container>
     </footer>
   );
 }

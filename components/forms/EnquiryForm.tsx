@@ -28,7 +28,7 @@ const validate = (data: FormData) =>
     interest: "Please choose what you're interested in.",
   });
 
-/** Main contact form. `?interest=pilot|training|kits|one-on-one|other` pre-selects the interest. */
+/** Main contact form. `?interest=weekend|school|summer|kits|other` pre-selects the interest. */
 export function EnquiryForm() {
   const { status, setStatus, errors, onSubmit } = useNetlifyForm(validate);
   const [interest, setInterest] = useState("");
@@ -49,7 +49,7 @@ export function EnquiryForm() {
         <SearchParamSync param="interest" onValue={syncInterest} />
       </Suspense>
       <NetlifyHidden formName={FORM_NAME} />
-      <h2 className="text-xl text-navy">{form.title}</h2>
+      <h2 className="text-2xl">{form.title}</h2>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <TextField name="name" label="Your name" autoComplete="name" errors={errors} />

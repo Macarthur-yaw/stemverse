@@ -37,9 +37,10 @@ async function ogImage() {
 
 async function appleIcon() {
   const out = from("app", "apple-icon.png");
-  await sharp(await readFile(from("app", "icon.svg")), { density: 300 })
-    .resize(180, 180, { fit: "contain", background: "#ffffff" })
-    .flatten({ background: "#ffffff" })
+  // iOS rounds the corners itself, so draw the tile as a full square.
+  const svg = (await readFile(from("app", "icon.svg"), "utf8")).replace(/ rx="[\d.]+"/, "");
+  await sharp(Buffer.from(svg), { density: 600 })
+    .resize(180, 180)
     .png()
     .toFile(out);
   console.log("✓", path.relative(root, out));

@@ -2,95 +2,118 @@ import { contactHref } from "./site";
 
 export const home = {
   seo: {
-    title: "StemVerse | Hands-on STEM and robotics for schools across Ghana",
+    title: "StemVerse | Practical coding, robotics and AI for young people in Ghana",
     description:
-      "StemVerse brings practical robotics, coding and electronics to schools across Ghana. Book a free 6-week pilot for your school.",
+      "StemVerse teaches coding, robotics, AI, data science, maths and cybersecurity to learners aged 6 to 17 across Ghana: live weekend classes online, programmes in schools and a summer school.",
   },
   hero: {
-    headlineStart: "Pupils don't just learn about technology.",
-    headlineHighlight: "They build it.",
-    lede: "StemVerse brings practical robotics, coding and electronics to schools across Ghana. Pupils wire real circuits, program real machines and build projects that solve problems in their own town.",
-    secondaryCta: { label: "See what we offer", href: "#what-we-do" },
-    chips: [
-      "Hands-on from lesson one",
-      "Trained StemVerse instructors",
-      "Kits and equipment provided",
-      "Free pilot for partner schools",
+    /** Headline. `titleAccent` is the one word shown in red. */
+    title: "Code it. Wire it. Make it work.",
+    titleBefore: "Code it. Wire it. Make it ",
+    titleAccent: "work",
+    titleAfter: ".",
+    lede: "We help young people go from using technology to creating it, one hands-on project at a time.",
+    /**
+     * Free Pexels photo (see public/images/CREDITS.md). Replace with a StemVerse photo
+     * (WebP, about 2000 × 1300) when you have one. Set to null for the dark pattern background.
+     */
+    image: "/images/photo-hero.webp" as string | null,
+    imageAlt: "A girl and a boy building a robot together while an instructor watches, at a robotics workshop in Accra",
+    ctas: [
+      { label: "Find a programme", href: "#programmes" },
+      { label: "See what we teach", href: "/what-we-teach" },
     ],
   },
-  services: {
-    eyebrow: "What we do",
-    title: "Practical STEM for schools, pupils and parents",
-    /** Words inside [[double brackets]] get a highlight. */
+  /**
+   * Metrics band under the hero. Use TRUE figures only.
+   *
+   * PLACEHOLDERS: the values below marked `sample: true` are made-up numbers for
+   * previewing the design. They show in local preview (`npm run dev`) but are
+   * hidden on the live site (no label marks them, so remember to replace them). Replace each value with the real count and delete
+   * `sample: true` to make it appear on the live site.
+   */
+  metrics: [
+    { value: 500 as number | string | null, suffix: "+", label: "Students trained", sample: true },
+    { value: 10 as number | string | null, suffix: "+", label: "Partner schools", sample: true },
+    { value: 5 as number | string | null, suffix: "+", label: "Active STEM programmes", sample: true },
+  ] as { value: number | string | null; suffix: string; label: string; sample?: boolean }[],
+  subjects: {
+    eyebrow: "What we teach",
+    title: "Six subjects, all hands-on",
+    intro: "Learners write the code, wire the circuits and test their ideas, from primary through JHS and SHS.",
+    cta: { label: "See all subjects", href: "/what-we-teach" },
+  },
+  programmes: {
+    eyebrow: "Programmes",
+    title: "Pick how your child learns",
+    intro: "Whether your child learns from home, at school or over the holidays, every programme is practical.",
     items: [
       {
-        title: "STEM training for students",
-        text: "Weekly [[hands-on lessons]] in robotics, coding and electronics, run in your school's timetable, as an after-school club or as a holiday camp.",
-        href: "/student-training",
-        image: "/images/about-coding.webp",
-        imageAlt: "Illustration of a laptop with colourful code blocks connected to an Arduino board",
+        kicker: "Online",
+        title: "Weekend classes",
+        text: "Live online classes every weekend, grouped by age. Learners join from anywhere in Ghana and build something in every class. Private one-on-one sessions are available too.",
+        href: "/weekend-classes",
+        cta: "Explore weekend classes",
+        secondary: { label: "Enrol", href: contactHref("weekend") },
+        image: "/images/photo-weekend.webp",
+        imageAlt: "Two boys in school uniform learning together on a laptop",
       },
       {
-        title: "Hardware and kits",
-        text: "Robotics and electronics kits [[chosen for the classroom]], supplied to schools, parents and learners, with guidance on how to use them.",
-        href: "/kits",
-        image: "/images/kits.webp",
-        imageAlt: "Illustration of an open kit box with a microcontroller board, wires, a motor and a wheel",
+        kicker: "In school",
+        title: "For schools",
+        text: "Practical STEM lessons in the school day, hands-on ICT, school clubs and teacher training, for primary, JHS and SHS schools.",
+        href: "/schools",
+        cta: "How we work with schools",
+        secondary: { label: "Book a consultation", href: contactHref("school") },
+        image: "/images/photo-schools.webp",
+        imageAlt: "A teacher helping pupils with their work in a Ghanaian classroom",
       },
       {
-        title: "One-on-one training",
-        text: "[[Personal coaching]] for learners who want to go further, need to catch up, or want help with a project. In person or online.",
-        href: "/one-on-one",
-        image: "/images/one-on-one.webp",
-        imageAlt: "Illustration of a coach and a learner working together at a laptop",
-      },
-      {
-        title: "Free pilot for schools",
-        text: "Try StemVerse [[at no cost]]. Six weekly lessons and a Demo Day where parents try what the pupils built.",
-        href: "/pilot",
-        image: "/images/demo-day.webp",
-        imageAlt: "Illustration of a Demo Day station with a project on a table under bunting",
+        kicker: "Holidays",
+        title: "Summer school",
+        text: "Weeks of building, coding and creating over the long vacation, in person or live online, ending with a showcase for families.",
+        href: "/summer-school",
+        cta: "Explore summer school",
+        secondary: { label: "Register interest", href: contactHref("summer") },
+        image: "/images/photo-summer.webp",
+        imageAlt: "Two students building robots at a workshop table in Accra",
       },
     ],
   },
-  skills: {
-    label: "What learners build skills in",
-    items: [
-      { icon: "circuit", label: "Electronics and circuits" },
-      { icon: "code", label: "Coding, from blocks to text" },
-      { icon: "robot", label: "Robotics" },
-      { icon: "sensor", label: "Sensors and automation" },
-      { icon: "design", label: "Problem-solving and design" },
-      { icon: "team", label: "Teamwork and presenting" },
-    ],
+  ages: {
+    eyebrow: "Weekend classes",
+    title: "Grouped by age, so every class fits",
+    intro: "Projects grow with your child, from first blocks of code to real-world builds.",
+    cta: { label: "Explore weekend classes", href: "/weekend-classes" },
   },
-  howItWorks: {
-    eyebrow: "How it works for schools",
-    title: "From first call to a STEM programme that fits your school",
-    steps: [
-      { title: "Talk to us", text: "Call, WhatsApp or fill in the form. We visit your school." },
-      { title: "Start with a free pilot", text: "Six weekly lessons with your pupils, at no cost." },
-      { title: "See it at Demo Day", text: "Parents, teachers and the whole school try the projects pupils built." },
-      { title: "Continue", text: "Choose the programme that suits your school: timetabled lessons, a club or holiday camps." },
-    ],
-    cta: { label: "Book a free pilot", href: contactHref("pilot") },
+  schools: {
+    eyebrow: "For schools",
+    title: "How we work with schools",
+    intro: "Practical STEM lessons, hands-on ICT, school clubs and teacher training for primary, JHS and SHS. We plan everything around your school, and many schools start with a pilot.",
+    cta: { label: "Book a consultation", href: contactHref("school") },
+    more: { label: "See how it works", href: "/schools" },
+  },
+  kits: {
+    eyebrow: "Kits & hardware",
+    title: "The kits we teach with, for your school or home",
+    text: "We supply the same classroom-tested robotics and electronics kits we use in lessons, with advice on choosing and help getting started.",
+    cta: { label: "Browse kits", href: "/kits" },
+    image: "/images/photo-kits.webp",
+    imageAlt: "Robot wheels and small gear motors on a wooden block",
   },
   why: {
     eyebrow: "Why StemVerse",
-    title: "Why schools choose StemVerse",
+    title: "Practical learning that sticks",
     items: [
-      { icon: "hands", title: "Hands-on every lesson", text: "Pupils build and test, not just watch." },
-      { icon: "local", title: "Local examples", text: "Lessons connect STEM to everyday life in Ghana, from harbours and mines to cocoa farms and markets." },
-      { icon: "kit", title: "Everything provided", text: "We bring the kits, equipment and lesson plans." },
-      { icon: "timetable", title: "Fits your timetable", text: "We work around your school day and your Science and Computing lessons." },
-      { icon: "parents", title: "Parents see the results", text: "Every programme ends with pupils showing what they built." },
-      { icon: "progress", title: "Progress you can see", text: "Build journals and before-and-after checks show what pupils learned." },
+      { icon: "hands", title: "Hands-on every lesson", text: "Learners build, code and test. They don't just watch." },
+      { icon: "local", title: "Rooted in Ghana", text: "Projects connect technology to everyday life here at home." },
+      { icon: "instructors", title: "Trained instructors", text: "Every class is led by a trained StemVerse instructor." },
+      { icon: "progress", title: "Progress you can see", text: "Learners present their work, so parents and schools see results." },
     ],
   },
-  demoDay: {
-    eyebrow: "Demo Day",
-    title: "Parents don't just watch. They try everything.",
-    text: "At the end of every programme, pupils run their own stations, explain how their project works and invite parents to try it.",
-    cta: { label: "Learn about the pilot", href: "/pilot" },
+  contact: {
+    eyebrow: "Contact",
+    title: "Talk to us",
+    intro: "Questions about classes, schools or kits? We reply on WhatsApp, by phone or by email.",
   },
 };

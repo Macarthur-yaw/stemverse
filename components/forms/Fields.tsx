@@ -8,10 +8,10 @@ import { mailtoUrl, whatsappUrl } from "@/lib/links";
 import type { Errors, FormStatus } from "./useNetlifyForm";
 
 export function inputClass(invalid: boolean) {
-  return `mt-1.5 block min-h-12 w-full rounded-xl border bg-white px-4 text-base text-navy shadow-xs transition-[border-color,box-shadow] duration-200 placeholder:text-muted/60 focus:outline-none focus:ring-4 ${
+  return `mt-1.5 block min-h-12 w-full rounded-none border bg-white px-4 text-base text-navy transition-[border-color,box-shadow] duration-200 placeholder:text-muted/60 focus:outline-none focus:ring-4 ${
     invalid
       ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-      : "border-line hover:border-[#B9C3DA] focus:border-brand focus:ring-brand/15"
+      : "border-line-strong hover:border-muted focus:border-brand focus:ring-brand/15"
   }`;
 }
 
@@ -25,7 +25,7 @@ type FieldProps = {
 
 function Label({ name, label, optional }: { name: string; label: string; optional?: boolean }) {
   return (
-    <label htmlFor={name} className="text-sm font-semibold text-navy">
+    <label htmlFor={name} className="text-sm font-medium text-navy">
       {label} {optional && <span className="font-normal text-muted">(optional)</span>}
     </label>
   );
@@ -134,7 +134,7 @@ export function SubmitButton({ status, children }: { status: FormStatus; childre
     <button
       type="submit"
       disabled={status === "submitting"}
-      className="group mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-sun px-6 text-base font-semibold text-navy shadow-[0_6px_18px_-6px_rgb(255_201_40/0.7)] transition duration-300 ease-out-soft hover:-translate-y-0.5 hover:bg-sun-dark disabled:translate-y-0 disabled:opacity-70 sm:w-auto"
+      className="group mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-brand px-6 text-[0.95rem] font-medium text-white transition-colors duration-200 hover:bg-brand-dark disabled:opacity-70 sm:w-auto"
     >
       {status === "submitting" ? (
         <>
@@ -152,17 +152,22 @@ export function SubmitButton({ status, children }: { status: FormStatus; childre
 
 export function FormError({ title, text, whatsappMessage }: { title: string; text: string; whatsappMessage?: string }) {
   return (
-    <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
+    <div role="alert" className="mt-6 rounded-none border border-red-200 bg-red-50 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold text-red-700">
         <CircleAlert className="size-4" aria-hidden />
         {title}
       </p>
       <p className="mt-1 text-red-700/90">{text}</p>
+      {process.env.NODE_ENV !== "production" && (
+        <p className="mt-2 text-xs text-red-700/80">
+          Local preview: forms can only send once the site is deployed on Netlify. This message does not appear on the live site.
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap gap-2">
-        <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#25D366] px-4 font-semibold text-navy">
+        <a href={whatsappUrl(whatsappMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-none bg-[#25D366] px-4 font-semibold text-navy">
           <WhatsAppIcon className="size-4" /> WhatsApp us
         </a>
-        <a href={mailtoUrl} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 font-semibold text-navy">
+        <a href={mailtoUrl} className="inline-flex min-h-11 items-center gap-2 rounded-none border border-line bg-white px-4 font-semibold text-navy">
           <Mail className="size-4" aria-hidden /> {contact.email}
         </a>
       </div>
@@ -172,13 +177,13 @@ export function FormError({ title, text, whatsappMessage }: { title: string; tex
 
 export function FormSuccess({ title, text, onReset }: { title: string; text: string; onReset: () => void }) {
   return (
-    <div role="status" className="flex h-full flex-col items-center justify-center rounded-[var(--radius-card)] border border-line bg-white p-8 text-center sm:p-12">
-      <span className="flex size-16 animate-[hero-in_0.6s_var(--ease-out-soft)_both] items-center justify-center rounded-full bg-sun">
-        <CircleCheck className="size-8 text-navy" aria-hidden />
+    <div role="status" className="flex h-full flex-col items-center justify-center rounded-none border border-line bg-white p-8 text-center sm:p-12">
+      <span className="flex size-16 animate-[hero-in_0.6s_var(--ease-out-soft)_both] items-center justify-center rounded-none bg-brand-tint">
+        <CircleCheck className="size-8 text-brand" aria-hidden />
       </span>
       <h3 className="mt-6 text-2xl text-navy">{title}</h3>
       <p className="mt-2 max-w-sm text-muted">{text}</p>
-      <button type="button" onClick={onReset} className="mt-6 min-h-11 rounded-xl px-4 text-sm font-semibold text-brand hover:bg-brand-tint">
+      <button type="button" onClick={onReset} className="mt-6 min-h-11 rounded-none px-4 text-sm font-medium text-brand hover:bg-brand-tint">
         Send another message
       </button>
     </div>
@@ -186,4 +191,4 @@ export function FormSuccess({ title, text, onReset }: { title: string; text: str
 }
 
 export const formCardClass =
-  "h-full rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[0_24px_60px_-30px_rgb(14_26_58/0.35)] sm:p-8";
+  "h-full rounded-none border border-card-line bg-card p-6 sm:p-8";

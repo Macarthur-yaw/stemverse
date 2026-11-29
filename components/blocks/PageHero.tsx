@@ -1,42 +1,58 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
-import { OrbitMotif } from "@/components/illustrations/OrbitMotif";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 
 type PageHeroProps = {
-  eyebrow: string;
+  /** Small label above the heading. Leave out to show no label. */
+  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
-  /** Buttons, chips or anything else under the intro. */
+  /** Buttons or anything else under the intro. */
   children?: ReactNode;
-  /** Optional illustration shown on the right on large screens. */
+  /** Optional image shown on the right on large screens. */
   aside?: ReactNode;
+  /** Optional strip of facts under the hero. */
+  facts?: { label: string; value: string }[];
 };
 
-/** Hero for inner pages: soft background, orbit motif, eyebrow + accent bar. */
-export function PageHero({ eyebrow, title, intro, children, aside }: PageHeroProps) {
+/** Hero for inner pages: warm off-white, large display heading, optional facts strip. */
+export function PageHero({ eyebrow, title, intro, children, aside, facts }: PageHeroProps) {
   return (
-    <section aria-labelledby="page-title" className="relative overflow-hidden bg-soft">
-      <OrbitMotif className="pointer-events-none absolute -right-48 -top-40 w-[560px] opacity-[0.12] sm:-right-32" />
-      <Container
-        className={`relative grid items-center gap-10 py-14 sm:py-20 ${aside ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}
-      >
+    <section aria-labelledby="page-title" className="border-b border-line bg-paper pt-32 sm:pt-40">
+      <Container className={`grid items-end gap-12 pb-16 sm:pb-20 ${aside ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className="max-w-3xl animate-[hero-in_0.8s_var(--ease-out-soft)_both]">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">{eyebrow}</p>
-          <h1
-            id="page-title"
-            className="mt-3 text-[2.2rem] leading-[1.06] text-navy sm:text-5xl"
-            style={{ fontVariationSettings: '"opsz" 32' }}
-          >
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h1 id="page-title" className={`${eyebrow ? "mt-5" : ""} text-[2.4rem] leading-[1.03] sm:text-6xl lg:text-[4rem]`}>
             {title}
           </h1>
-          <span aria-hidden className="mt-5 block h-1.5 w-12 rounded-full bg-sun" />
-          {intro && <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
-          {children && <div className="mt-8">{children}</div>}
+          {intro && <p className="mt-6 max-w-2xl text-base leading-relaxed text-body sm:text-lg">{intro}</p>}
+          {children && <div className="mt-9">{children}</div>}
         </div>
-        {aside && (
-          <div className="hidden animate-[hero-in_0.8s_0.15s_var(--ease-out-soft)_both] lg:block">{aside}</div>
-        )}
+        {aside && <div className="hidden animate-[hero-in_0.8s_0.1s_var(--ease-out-soft)_both] lg:block">{aside}</div>}
       </Container>
+      {facts && (
+        <Container className="pb-16 sm:pb-20">
+          <FactStrip facts={facts} />
+        </Container>
+      )}
     </section>
+  );
+}
+
+/** Bordered row of short label/value facts. */
+export function FactStrip({ facts, className = "" }: { facts: { label: string; value: string }[]; className?: string }) {
+  return (
+    <dl
+      className={`grid grid-cols-2 divide-card-line overflow-hidden rounded-none border border-card-line bg-card sm:divide-x ${
+        facts.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"
+      } ${className}`}
+    >
+      {facts.map((f) => (
+        <div key={f.label} className="flex flex-col-reverse gap-1.5 border-card-line p-5 max-sm:odd:border-r max-sm:[&:nth-child(n+3)]:border-t sm:p-6">
+          <dt className="text-xs text-muted">{f.label}</dt>
+          <dd className="font-display text-xl font-semibold tracking-tight text-navy sm:text-2xl">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

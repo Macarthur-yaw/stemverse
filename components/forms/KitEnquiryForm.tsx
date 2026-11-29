@@ -80,8 +80,8 @@ export function KitEnquiryForm() {
             {kitList.map((kit) => (
               <label
                 key={kit.id}
-                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 text-sm font-medium text-navy transition-colors has-checked:border-brand has-checked:bg-brand-tint has-focus-visible:ring-4 has-focus-visible:ring-brand/15 ${
-                  errors.kits ? "border-red-500" : "border-line hover:border-[#B9C3DA]"
+                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-none border px-4 text-sm font-medium text-navy transition-colors has-checked:border-brand has-checked:bg-brand-tint has-focus-visible:ring-4 has-focus-visible:ring-brand/15 ${
+                  errors.kits ? "border-red-500" : "border-line hover:border-line-strong"
                 }`}
               >
                 <input

@@ -1,50 +1,30 @@
-"use client";
-
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/blocks/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonials } from "@/content/site";
 
-/** Testimonial carousel. Renders nothing until real quotes are added in content/site.ts. */
+/** Testimonial cards. Renders nothing until real quotes are added in content/site.ts. */
 export function Testimonials() {
   const items = testimonials.items;
-  const [index, setIndex] = useState(0);
   if (items.length === 0) return null;
 
-  const current = items[index];
-  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + items.length) % items.length);
-
   return (
-    <section aria-labelledby="testimonials-title" className="bg-soft py-20 sm:py-24">
-      <Container>
-        <SectionHeading id="testimonials-title" eyebrow={testimonials.eyebrow} title={testimonials.title} align="center" />
-        <figure
-          key={index}
-          className="mx-auto mt-12 max-w-3xl animate-[hero-in_0.5s_var(--ease-out-soft)_both] rounded-[var(--radius-card)] bg-white p-8 text-center shadow-[0_20px_50px_-30px_rgb(14_26_58/0.35)] sm:p-12"
-          aria-live="polite"
-        >
-          <Quote className="mx-auto size-8 fill-sun text-sun" aria-hidden />
-          <blockquote className="mt-5 text-lg leading-relaxed text-navy sm:text-xl">“{current.quote}”</blockquote>
-          <figcaption className="mt-6">
-            <span className="block font-bold text-navy">{current.name}</span>
-            <span className="block text-sm text-muted">{current.role}</span>
-          </figcaption>
-        </figure>
-        {items.length > 1 && (
-          <div className="mt-6 flex items-center justify-center gap-3">
-            <button type="button" onClick={() => go(-1)} aria-label="Previous testimonial" className="flex size-11 items-center justify-center rounded-full border border-line bg-white text-navy hover:border-brand hover:text-brand">
-              <ChevronLeft className="size-5" aria-hidden />
-            </button>
-            <span className="text-sm text-muted">
-              {index + 1} / {items.length}
-            </span>
-            <button type="button" onClick={() => go(1)} aria-label="Next testimonial" className="flex size-11 items-center justify-center rounded-full border border-line bg-white text-navy hover:border-brand hover:text-brand">
-              <ChevronRight className="size-5" aria-hidden />
-            </button>
-          </div>
-        )}
-      </Container>
-    </section>
+    <Section labelledBy="testimonials-title">
+      <SectionHeading id="testimonials-title" eyebrow={testimonials.eyebrow} title={testimonials.title} />
+      <ul className="mt-14 grid gap-5 md:grid-cols-3">
+        {items.map((t, i) => (
+          <Reveal as="li" key={t.name} delay={(i % 3) * 70}>
+            <figure className="flex h-full flex-col rounded-none border border-card-line bg-card p-7">
+              <span aria-hidden className="font-display text-3xl leading-none text-brand">“</span>
+              <blockquote className="mt-3 text-[0.95rem] leading-relaxed text-navy">{t.quote}</blockquote>
+              <figcaption className="mt-auto border-t border-line pt-5 text-sm">
+                <span className="block font-medium text-navy">{t.name}</span>
+                <span className="block text-muted">{t.role}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
   );
 }

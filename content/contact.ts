@@ -1,12 +1,11 @@
 export const contactPage = {
   seo: {
     title: "Contact StemVerse",
-    description: "Talk to StemVerse on WhatsApp, by phone or email, or send an enquiry. Serving schools across Ghana.",
+    description: "Talk to StemVerse on WhatsApp, by phone or email, or send an enquiry about weekend classes, school programmes, summer school or kits.",
   },
   hero: {
-    eyebrow: "Contact",
     title: "Let's talk",
-    intro: "Book a free pilot, ask about training, kits or one-on-one coaching, or just say hello. We reply on WhatsApp, by phone or by email.",
+    intro: "Ask about weekend classes, a programme for your school, summer school or kits, or just say hello. We reply on WhatsApp, by phone or by email.",
   },
   form: {
     title: "Send us an enquiry",

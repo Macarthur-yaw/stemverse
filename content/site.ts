@@ -3,26 +3,30 @@
  * Page copy lives in the other files in this folder (one per page).
  *
  * Content rules (from the owner's brief):
- * - Never name or count the pilot projects; don't invent example projects.
- * - No class/level labels ("Class 6", "JHS"...). Use ages.
+ * - Lead with what StemVerse teaches and how families and schools can learn with us.
+ *   The pilot is an optional step for schools, never a programme of its own, and
+ *   never give it a length ("6 weeks" etc.).
+ * - Never name or count past pilot projects; don't invent example projects.
+ * - Audience: learners aged 6 to 17, from primary through JHS and SHS. Ages and
+ *   school levels can both be used.
+ * - Every course is practical: learners build, code and test things themselves.
  * - No instructor or staff numbers. Say "trained StemVerse instructors".
- * - StemVerse has run for 2 years (since 2024) and works with schools across Ghana. Never call it new.
+ * - StemVerse works with schools across Ghana. Never call it new, and never state how many
+ *   years it has been running or the year it started.
  * - No invented statistics, testimonials, school names, logos or awards.
- * - No prices yet: "Contact us for a quote" or "Free for partner schools" (pilot only).
+ * - No prices yet: "Contact us for a quote".
  */
 
 export const site = {
   name: "StemVerse",
-  /** OPEN: replace with the real domain once one is bought. */
-  url: "https://stemverse.netlify.app",
-  title: "StemVerse | Hands-on STEM and robotics for schools across Ghana",
+  /** The live domain. Used for canonical links, the sitemap, robots.txt and social previews. */
+  url: "https://stemversegh.com",
+  title: "StemVerse | Practical coding, robotics and AI for young people in Ghana",
   description:
-    "StemVerse brings practical robotics, coding and electronics to schools across Ghana: in-school lessons, clubs and holiday camps, kits and hardware, one-on-one coaching and a free 6-week pilot for partner schools.",
-  tagline: "Pupils don't just learn about technology. They build it.",
-  since: 2024,
-  area: "Schools across Ghana",
-  /** OPEN: default age ranges from the brief. */
-  ages: { company: "learners aged 8 to 15", pilot: "pupils aged 10 to 12" },
+    "StemVerse teaches coding, robotics, AI, data science, maths and cybersecurity to learners aged 6 to 17 across Ghana, through live weekend classes online, programmes in schools and a summer school.",
+  tagline: "Young people in Ghana don't just learn technology. They build it.",
+  area: "Schools and families across Ghana",
+  ages: "6 to 17",
 };
 
 export const contact = {
@@ -38,10 +42,10 @@ export const contact = {
 
 /** Values for the contact form's "I'm interested in" field; `?interest=<id>` pre-selects one. */
 export const interests = [
-  { id: "pilot", label: "Free pilot" },
-  { id: "training", label: "Student training" },
+  { id: "weekend", label: "Weekend classes (online)" },
+  { id: "school", label: "A programme for my school" },
+  { id: "summer", label: "Summer school" },
   { id: "kits", label: "Kits & hardware" },
-  { id: "one-on-one", label: "One-on-one" },
   { id: "other", label: "Something else" },
 ] as const;
 
@@ -52,56 +56,62 @@ export const contactHref = (interest?: InterestId) => (interest ? `/contact?inte
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
 
+export const programmeLinks: NavLink[] = [
+  { label: "Weekend Classes", href: "/weekend-classes", description: "Live online classes for ages 6 to 17" },
+  { label: "For Schools", href: "/schools", description: "STEM in your school, from primary to SHS" },
+  { label: "Summer School", href: "/summer-school", description: "In person and online over the long vacation" },
+];
+
 export const nav: NavItem[] = [
-  { label: "For Schools", href: "/schools" },
-  {
-    label: "Programmes",
-    children: [
-      { label: "Student Training", href: "/student-training", description: "Lessons, clubs and holiday camps" },
-      { label: "Free Pilot", href: "/pilot", description: "6 weeks free for partner schools" },
-      { label: "One-on-One", href: "/one-on-one", description: "Personal coaching and support" },
-    ],
-  },
-  { label: "Kits & Hardware", href: "/kits" },
+  { label: "What We Teach", href: "/what-we-teach" },
+  { label: "Programmes", children: programmeLinks },
+  { label: "Kits", href: "/kits" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
-export const pilotCta = { label: "Book a free pilot", href: contactHref("pilot") };
+export const headerCta = { label: "Get started", href: "/contact" };
 
 export const footer = {
-  description: "Hands-on STEM, robotics, coding and electronics for schools, pupils and parents across Ghana.",
-  services: [
-    { label: "For Schools", href: "/schools" },
-    { label: "Student Training", href: "/student-training" },
-    { label: "Free Pilot", href: "/pilot" },
-    { label: "Kits & Hardware", href: "/kits" },
-    { label: "One-on-One", href: "/one-on-one" },
+  headlineStart: "Learn by doing,",
+  headlineHighlight: "with StemVerse",
+  description: "Practical coding, robotics, AI and more for young people across Ghana.",
+  columns: [
+    {
+      title: "Programmes",
+      links: [...programmeLinks.map(({ label, href }) => ({ label, href })), { label: "Kits & Hardware", href: "/kits" }],
+    },
+    {
+      title: "Explore",
+      links: [
+        { label: "What We Teach", href: "/what-we-teach" },
+        { label: "About", href: "/about" },
+        { label: "FAQ", href: "/faq" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
   ],
-  company: [
-    { label: "About", href: "/about" },
-    { label: "FAQ", href: "/faq" },
-    { label: "Contact", href: "/contact" },
-  ],
-  serving: "Serving schools across Ghana since 2024",
-  copyright: "© 2026 StemVerse",
+  copyright: `© ${new Date().getFullYear()} StemVerse. All rights reserved.`,
 };
 
-/** Closing banner shown at the bottom of every page. */
-export const closingBanner = {
-  title: "Bring hands-on STEM to your school.",
-  text: "The pilot is free for partner schools.",
+/** Call-to-action banner shown above the footer on every page. */
+export const ctaBanner = {
+  title: "Let's get your learners making.",
+  text: "Enrol your child in a weekend class, or talk to us about bringing StemVerse to your school.",
+  primary: { label: "Enrol your child", href: contactHref("weekend") },
+  secondary: { label: "Bring us to your school", href: contactHref("school") },
 };
 
 /** Child-safety commitments (Home and About). OPEN: owner to confirm. */
 export const safety = {
   eyebrow: "Child safety",
-  title: "Your pupils' safety comes first",
+  title: "Safe, supervised learning",
   points: [
-    "Lessons take place at school during agreed times, in an open classroom.",
-    "Pupils work with low-voltage, plug-together parts.",
-    "We never share pupils' photos or details without written consent from the school and parents.",
+    "School lessons take place at agreed times, in an open classroom.",
+    "Online classes are run by trained StemVerse instructors in a supervised virtual classroom.",
+    "Learners work with low-voltage, plug-together parts.",
+    "We never share learners' photos or details without written consent from parents and the school.",
   ],
 };
 
@@ -111,18 +121,17 @@ export const safety = {
  */
 export const impact = {
   eyebrow: "Our impact",
-  title: "Two years of hands-on STEM",
+  title: "Hands-on STEM across Ghana",
   stats: [
-    { value: 2 as number | null, suffix: " years", label: "Running STEM programmes for schools" },
-    { value: null as number | null, suffix: "+", label: "Schools served" },
-    { value: null as number | null, suffix: "+", label: "Pupils taught" },
+    { value: null as number | null, suffix: "+", label: "Learners taught" },
+    { value: null as number | null, suffix: "+", label: "Partner schools" },
     { value: null as number | null, suffix: "", label: "Regions reached" },
   ],
 };
 
 export const testimonials = {
-  eyebrow: "What schools and parents say",
-  title: "In their words",
-  /** Example shape: { quote: "...", name: "Name", role: "Head teacher, School name" } */
+  eyebrow: "Kind words",
+  title: "From parents and schools",
+  /** Example shape: { quote: "...", name: "Name", role: "Parent" } */
   items: [] as { quote: string; name: string; role: string }[],
 };

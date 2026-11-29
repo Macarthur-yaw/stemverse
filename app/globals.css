@@ -1,65 +1,67 @@
 @import "tailwindcss";
 
-/* Brand tokens (from the logo / brief). Use as bg-brand, text-navy, border-line, etc. */
+/*
+ * Design tokens. Trial palette: crimson, dark navy and neutral greys.
+ * Use as bg-paper, text-navy, text-brand, bg-sun, etc.
+ *
+ * Previous StemVerse palette, to switch back: paper #f5f7fc, soft #eef2f9,
+ * line #e1e6f0, line-strong #c9d1e2, navy #0e1a3a, body #4a5675, muted #6b7591,
+ * night #0e1a3a, night-soft #16244d, brand #1238b8, brand-dark #0d2a8c,
+ * brand-tint #e9effe, sun #ffc928, sun-dark #f2b705, brand-deep #1238b8,
+ * card #ffffff, card-line #e1e6f0.
+ */
 @theme {
-  --color-brand: #1747e6;
-  --color-brand-dark: #1238b8;
-  --color-brand-tint: #e9effe;
-  --color-sun: #ffc928;
-  --color-sun-dark: #f2b705;
-  --color-sun-tint: #fff6d9;
-  --color-navy: #0e1a3a;
-  --color-navy-soft: #16244d;
-  --color-muted: #4a5675;
-  --color-line: #d9dfec;
-  --color-soft: #f5f7fc;
+  --color-paper: #f8f8f8; /* light grey sections */
+  --color-soft: #f2f2f2;
+  --color-line: #ededed;
+  --color-line-strong: #d6d6d6;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-navy: #111111; /* headings and strong text */
+  --color-body: #5c5c5c; /* paragraph text */
+  --color-muted: #858585; /* secondary text */
 
-  --radius-card: 14px;
+  --color-night: #141414; /* charcoal: dark bands, footer and logo tile */
+  --color-night-soft: #262626;
+  --color-navy-deep: #031f42; /* dark navy, kept for accents */
+
+  --color-brand: #c21d36; /* crimson: buttons, icon squares, labels, links, red text */
+  --color-brand-dark: #a0152b;
+  --color-brand-tint: #fbecee;
+  --color-brand-deep: #9d2235; /* darker crimson: call-to-action panel */
+  --color-brand-bright: #c21d36; /* same crimson as cards and buttons (kept as its own name) */
+
+  --color-card: #ffffff; /* cards: white, with a light grey border */
+  --color-card-line: #e8e8e8;
+
+  --color-sun: #c21d36; /* accents on dark backgrounds: same crimson as cards and buttons */
+  --color-sun-dark: #a0152b;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-spin-slow: spin 14s linear infinite;
-  --animate-blink: blink 2.4s ease-in-out infinite;
-  --animate-ping-soft: ping-soft 2.4s var(--ease-out-soft) infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-  @keyframes ping-soft {
-    0% { transform: scale(1); opacity: 0.55; }
-    100% { transform: scale(1.9); opacity: 0; }
-  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     -webkit-tap-highlight-color: transparent;
     interpolate-size: allow-keywords;
   }
 
   body {
-    @apply bg-white font-sans text-navy antialiased;
+    @apply bg-white font-sans text-body antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
-    font-variation-settings: "opsz" 32;
-    @apply font-extrabold tracking-[-0.025em] text-balance;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-[-0.015em] text-balance text-navy;
   }
 
   p {
@@ -67,7 +69,7 @@
   }
 
   :focus-visible {
-    @apply outline-3 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-2 outline-brand;
   }
 
   ::selection {
@@ -78,25 +80,32 @@
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
 }
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+
+/* Trailing chevron on main buttons (see buttonClasses), drawn with a mask so it takes the text colour. */
+.btn-chevron::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 0.2s var(--ease-out-soft);
+}
+.btn-chevron:hover::after {
+  transform: translateX(2px);
 }
 
 /* Scroll reveal: elements start slightly lowered and fade in when [data-shown] is set. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition:
-    opacity 0.7s var(--ease-out-soft),
-    transform 0.7s var(--ease-out-soft);
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal[data-shown] {

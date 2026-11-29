@@ -1,14 +1,13 @@
 import { Check } from "lucide-react";
 
-/** Yellow-ticked list. `columns` splits it into two columns from small screens. */
-export function Checklist({ items, columns = 1 }: { items: string[]; columns?: 1 | 2 }) {
+/** Ticked list. `columns` splits it into two columns from small screens. */
+export function Checklist({ items, columns = 1, tone = "light" }: { items: string[]; columns?: 1 | 2; tone?: "light" | "dark" }) {
+  const dark = tone === "dark";
   return (
-    <ul className={`grid gap-3.5 ${columns === 2 ? "sm:grid-cols-2 sm:gap-x-8" : ""}`}>
+    <ul className={`grid gap-3.5 ${columns === 2 ? "sm:grid-cols-2 sm:gap-x-10" : ""}`}>
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-sm leading-relaxed text-navy sm:text-base">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-sun">
-            <Check className="size-3.5" strokeWidth={3} aria-hidden />
-          </span>
+        <li key={item} className={`flex gap-3 text-[0.95rem] leading-relaxed ${dark ? "text-white/80" : "text-body"}`}>
+          <Check className={`mt-1 size-4 shrink-0 ${dark ? "text-sun" : "text-brand"}`} strokeWidth={2.5} aria-hidden />
           {item}
         </li>
       ))}
